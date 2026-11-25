@@ -2,7 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://d1e6301qt30f3" path="res://scenes/player.tscn" id="1_nnsk1"]
 [ext_resource type="Texture2D" uid="uid://ck2d4dfhucyr8" path="res://assets/bg.png" id="1_rwgxs"]
-[ext_resource type="PackedScene" uid="uid://q7aeclyo6a5m" path="res://inventory/items/test_item.tscn" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://q7aeclyo6a5m" path="res://items/test_item/test_item.tscn" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://dc5330trsgifp" path="res://items/steel/steel.tscn" id="4_k0juu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rwgxs"]
 texture = ExtResource("1_rwgxs")
@@ -162,6 +163,7 @@ format = 2
 layer_0/tile_data = PackedInt32Array(-1, 0, 0, 65535, 0, 1, 131071, 0, 2, 196607, 0, 3, -65536, 65536, 0, 0, 65536, 1, 65536, 65536, 2, 131072, 65536, 3, -65535, 131072, 0, 1, 131072, 1, 65537, 131072, 2, 131073, 131072, 3, -65534, 196608, 0, 2, 196608, 1, 65538, 196608, 2, 131074, 196608, 3, -65533, 262144, 0, 3, 262144, 1, 65539, 262144, 2, 131075, 262144, 3, -65532, 0, 0, 4, 0, 1, 65540, 0, 2, 131076, 0, 3, -65531, 65536, 0, 5, 65536, 1, 65541, 65536, 2, 131077, 65536, 3, -65530, 131072, 0, 6, 131072, 1, 65542, 131072, 2, 131078, 131072, 3, -65529, 196608, 0, 7, 196608, 1, 65543, 196608, 2, 131079, 196608, 3, -65528, 262144, 0, 8, 262144, 1, 65544, 262144, 2, 131080, 262144, 3, -327676, 0, 0, -262140, 0, 1, -196604, 0, 2, -131068, 0, 3, -327675, 65536, 0, -262139, 65536, 1, -196603, 65536, 2, -131067, 65536, 3, -327674, 131072, 0, -262138, 131072, 1, -196602, 131072, 2, -131066, 131072, 3, -327673, 196608, 0, -262137, 196608, 1, -196601, 196608, 2, -131065, 196608, 3, -327672, 262144, 0, -262136, 262144, 1, -196600, 262144, 2, -131064, 262144, 3)
 
 [node name="player" parent="." unique_id=2074421998 instance=ExtResource("1_nnsk1")]
+position = Vector2(0, -1)
 
 [node name="camera" type="Camera2D" parent="player" unique_id=132813322]
 
@@ -173,3 +175,12 @@ position = Vector2(267, 58)
 
 [node name="test_item3" parent="." unique_id=232184902 instance=ExtResource("3_4wyf3")]
 position = Vector2(268, 172)
+
+[node name="steel" parent="." unique_id=640730756 instance=ExtResource("4_k0juu")]
+position = Vector2(-282, 132)
+
+[node name="steel2" parent="." unique_id=550778796 instance=ExtResource("4_k0juu")]
+position = Vector2(-293, 33)
+
+[node name="steel3" parent="." unique_id=328132157 instance=ExtResource("4_k0juu")]
+position = Vector2(-295, -68)
