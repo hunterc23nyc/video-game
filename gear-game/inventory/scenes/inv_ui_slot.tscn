@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0ix65ub48vna"]
 
-[ext_resource type="Texture2D" uid="uid://c4o7q42mjclxe" path="res://inventory/Sprites/inv1.png" id="1_h1oto"]
-[ext_resource type="Script" uid="uid://c4ah7e50p3wr7" path="res://inventory/scripts/inv_ui_slot.gd" id="1_n7f1c"]
+[ext_resource type="Texture2D" uid="uid://c4o7q42mjclxe" path="res://inventory/sprites/inv1.png" id="1_h1oto"]
+[ext_resource type="Script" uid="uid://c4ah7e50p3wr7" path="res://inventory/ui_scripts/inv_ui_slot.gd" id="1_n7f1c"]
 
 [node name="Inv_Ui_Slot" type="Panel" unique_id=473773642]
 self_modulate = Color(1, 1, 1, 0)

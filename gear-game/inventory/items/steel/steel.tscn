@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dc5330trsgifp"]
 
-[ext_resource type="Script" uid="uid://bfycteilo754h" path="res://inventory/items/test_item.gd" id="1_1uh4p"]
+[ext_resource type="Script" uid="uid://bfycteilo754h" path="res://inventory/items/test_item/test_item.gd" id="1_1uh4p"]
 [ext_resource type="Resource" uid="uid://3s4rlnb14nlk" path="res://inventory/items/steel/steel.tres" id="2_5tv4s"]
-[ext_resource type="Texture2D" uid="uid://ck2d4dfhucyr8" path="res://inventory/Sprites/bg.png" id="2_p5hdv"]
+[ext_resource type="Texture2D" uid="uid://ck2d4dfhucyr8" path="res://inventory/sprites/bg.png" id="2_p5hdv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hg6wc"]
 size = Vector2(38, 38)
