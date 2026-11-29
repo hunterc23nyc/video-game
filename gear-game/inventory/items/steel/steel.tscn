@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dc5330trsgifp"]
+
+[ext_resource type="Script" uid="uid://bfycteilo754h" path="res://inventory/items/test_item.gd" id="1_1uh4p"]
+[ext_resource type="Resource" uid="uid://3s4rlnb14nlk" path="res://inventory/items/steel/steel.tres" id="2_5tv4s"]
+[ext_resource type="Texture2D" uid="uid://ck2d4dfhucyr8" path="res://inventory/Sprites/bg.png" id="2_p5hdv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hg6wc"]
+size = Vector2(38, 38)
+
+[node name="steel" type="StaticBody2D" unique_id=1440262379]
+script = ExtResource("1_1uh4p")
+item = ExtResource("2_5tv4s")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1292006438]
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.3, 0.3)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_p5hdv")
+expand_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1119056140]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=788928221]
+position = Vector2(19, 19)
+shape = SubResource("RectangleShape2D_hg6wc")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
