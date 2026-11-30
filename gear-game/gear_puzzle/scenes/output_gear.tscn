@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://d20hp5v52jmhn"]
+
+[ext_resource type="Script" uid="uid://dhbf7sfya8sf6" path="res://gear_puzzle/scripts/output_gear.gd" id="1_jbcoh"]
+[ext_resource type="Texture2D" uid="uid://l3r3xd83jqhf" path="res://gear_puzzle/sprites/Cog/gear_clockwise.png" id="2_k582v"]
+[ext_resource type="Texture2D" uid="uid://bi8obvbrtx6s8" path="res://gear_puzzle/sprites/Cog/gear_counterclockwise.png" id="3_30am2"]
+[ext_resource type="Texture2D" uid="uid://csreiobeoj443" path="res://gear_puzzle/sprites/Cog/gear_idle.png" id="4_03l1u"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_00bls"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_k582v")
+}],
+"loop": 1,
+"name": &"clockwise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_30am2")
+}],
+"loop": 1,
+"name": &"counterclockwise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_03l1u")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="output_gear" type="Area2D" unique_id=443099117]
+script = ExtResource("1_jbcoh")
+unbreakable = true
+metadata/_custom_type_script = "uid://4jp4licm4or"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=821837815]
+rotation = 3.1415927
+scale = Vector2(1.25, 1.528)
+polygon = PackedVector2Array(0, -9.162304, -16, 0, 0, 25.454542, 14.400001, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1360117880]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_00bls")
+animation = &"idle"
+
+[node name="SelectionRect" type="ColorRect" parent="." unique_id=1382873976]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(1.6, 1.6)
+color = Color(0.010169194, 0.010169194, 0.010169194, 0.27450982)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1614850169]
+offset_left = -32.0
+offset_top = -8.0
+offset_right = 32.0
+offset_bottom = 32.0
+color = Color(0.39215687, 0.5882353, 1, 1)

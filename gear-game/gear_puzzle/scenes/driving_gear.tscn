@@ -11,7 +11,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_7vqia")
 }],
-"loop": true,
+"loop": 1,
 "name": &"clockwise",
 "speed": 5.0
 }, {
@@ -19,7 +19,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_2noqi")
 }],
-"loop": true,
+"loop": 1,
 "name": &"counterclockwise",
 "speed": 5.0
 }, {
@@ -27,13 +27,14 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_p1235")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]
 
 [node name="driving_gear" type="Area2D" unique_id=369689888]
 script = ExtResource("1_2noqi")
+unbreakable = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1779249557]
 scale = Vector2(1.25, 1.528)
@@ -57,3 +58,4 @@ offset_left = -32.0
 offset_top = -32.0
 offset_right = 32.0
 offset_bottom = 8.0
+color = Color(1, 1, 0.39215687, 1)
