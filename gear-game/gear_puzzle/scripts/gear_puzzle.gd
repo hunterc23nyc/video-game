@@ -45,7 +45,7 @@ func place_gear():
 			place_on_tilemap(pos,2)
 
 func place_on_tilemap(pos: Vector2i, id: int):
-	tilemap.set_cell(pos,2,Vector2i.ZERO,1)
+	tilemap.set_cell(pos,id,Vector2i.ZERO,1)
 	drag_start = 1
 		
 func drag_place_gear():

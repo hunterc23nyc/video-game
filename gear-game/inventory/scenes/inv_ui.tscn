@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://7nxkrrkcmidr"]
 
 [ext_resource type="Script" uid="uid://by5rywlymdjcm" path="res://inventory/ui_scripts/inv_ui.gd" id="1_wefod"]
-[ext_resource type="Texture2D" uid="uid://rnt4ynrd2ba7" path="res://inventory/Sprites/inv2.jpg" id="2_2tqa5"]
+[ext_resource type="Texture2D" uid="uid://rnt4ynrd2ba7" path="res://inventory/sprites/inv2.jpg" id="2_2tqa5"]
 [ext_resource type="Script" uid="uid://bw510wkv52h5h" path="res://inventory/ui_scripts/nine_patch_rect.gd" id="3_2dxkv"]
 
 [node name="Inv_ui" type="Control" unique_id=1125292778]
