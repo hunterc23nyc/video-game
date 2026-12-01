@@ -6,10 +6,13 @@ extends Control
 var is_open = false
 var slot = preload("res://inventory/scenes/inv_ui_slot.tscn")
 var totalslots: int = 9
+
 func _ready():
 	for i in range(totalslots):
 		var new_slot = slot.instantiate()
+		new_slot.inv_index = i
 		grid.add_child(new_slot)
+		new_slot.drag_data_update.connect(drag_data_update)
 	inv.update.connect(update_slots)
 	update_slots()
 	close()
@@ -18,6 +21,7 @@ func _ready():
 func update_slots():
 	for i in range(min(inv.slots.size(), grid.get_child_count())):
 		grid.get_child(i).update(inv.slots[i])
+
 
 		#if "i" is press open inv
 func _process(delta): 
@@ -35,9 +39,19 @@ func close():
 	visible = false
 	is_open = false
 
-#func _get_drag_data(at_position: Vector2) -> Variant:
-	#var preview = TextureRect.new()
-	#if "texture" in self:
-		#preview = self.texture
-	#return self
-		#
+func drag_data_update(new: InvSlot, original: InvSlot):
+	print("update")
+	var new_index = inv.slots.find(new)
+	var old_index = inv.slots.find(original)
+
+	if (new.item != original.item):
+		inv.slots[new_index] = original
+		inv.slots[old_index] = new
+		update_slots()
+	else:
+		original.amount += new.amount
+		new.item = null
+		new.amount = 0
+		inv.slots[new_index] = original
+		inv.slots[old_index] = new
+		update_slots()
