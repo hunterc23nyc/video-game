@@ -4,7 +4,7 @@ extends Panel
 @onready var item_visual: TextureRect = $CenterContainer/Panel/item_display
 @onready var amount_text: Label = $CenterContainer/Panel/Label
 @export var slot_data: InvSlot
-@onready var inv_index: int
+
 
 signal drag_data_update(new: InvSlot, original: InvSlot)
 

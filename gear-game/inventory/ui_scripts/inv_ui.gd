@@ -3,14 +3,17 @@ extends Control
 #load player inv
 @onready var inv: Inv = preload("res://inventory/player_inventory.tres")
 @onready var grid = $NinePatchRect/GridContainer
+@onready var inv_bg = $NinePatchRect
+@export var totalslots: int
 var is_open = false
 var slot = preload("res://inventory/scenes/inv_ui_slot.tscn")
-var totalslots: int = 9
 
 func _ready():
+	inv_bg.size = Vector2(200,DisplayServer.window_get_size().y)
+	print(DisplayServer.window_get_size().x)
+	$".".position = Vector2(DisplayServer.window_get_size().x/2-200,-DisplayServer.window_get_size().y/2)
 	for i in range(totalslots):
 		var new_slot = slot.instantiate()
-		new_slot.inv_index = i
 		grid.add_child(new_slot)
 		new_slot.drag_data_update.connect(drag_data_update)
 	inv.update.connect(update_slots)
