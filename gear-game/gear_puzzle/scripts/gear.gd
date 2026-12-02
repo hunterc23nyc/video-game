@@ -16,7 +16,7 @@ var deleted = false
 var pos: Vector2i
 
 func _ready():
-	add_to_group("objects")
+	add_to_group("gears")
 	pos = get_parent().local_to_map(position)
 	spin_clockwise = (pos.x + pos.y) % 2 == 0
 	if (spin_clockwise): rotation_speed = 2

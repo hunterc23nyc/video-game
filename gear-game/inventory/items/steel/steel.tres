@@ -7,4 +7,5 @@
 script = ExtResource("1_hvfn5")
 name = "steel"
 texture = ExtResource("2_l5xr2")
+id = 3
 metadata/_custom_type_script = "uid://cid3jy2cqn2ts"

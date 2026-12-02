@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b0ix65ub48vna"]
 
-[ext_resource type="Texture2D" uid="uid://c4o7q42mjclxe" path="res://inventory/Sprites/inv1.png" id="1_h1oto"]
+[ext_resource type="Texture2D" uid="uid://c4o7q42mjclxe" path="res://inventory/sprites/inv1.png" id="1_h1oto"]
 [ext_resource type="Script" uid="uid://c4ah7e50p3wr7" path="res://inventory/ui_scripts/inv_ui_slot.gd" id="1_n7f1c"]
 
 [node name="Inv_Ui_Slot" type="Panel" unique_id=473773642]
@@ -11,6 +11,7 @@ anchor_right = 0.014
 anchor_bottom = 0.025
 offset_right = -0.12800026
 offset_bottom = -0.20000076
+mouse_default_cursor_shape = 2
 script = ExtResource("1_n7f1c")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1426376371]
@@ -53,3 +54,12 @@ offset_top = -4.0
 offset_right = 16.0
 offset_bottom = 19.0
 text = "23"
+
+[node name="SelectionRect" type="ColorRect" parent="." unique_id=1265142]
+visible = false
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+scale = Vector2(1.6, 1.6)
+mouse_filter = 1
+color = Color(0.010169194, 0.010169194, 0.010169194, 0.27450982)

@@ -7,5 +7,5 @@
 script = ExtResource("1_yukmt")
 name = "tiles"
 texture = ExtResource("2_tkatf")
-size = Vector2(1, 1)
+id = 2
 metadata/_custom_type_script = "uid://cid3jy2cqn2ts"

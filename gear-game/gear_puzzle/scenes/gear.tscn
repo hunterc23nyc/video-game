@@ -11,7 +11,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_03yw3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"clockwise",
 "speed": 5.0
 }, {
@@ -19,7 +19,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_1u60q")
 }],
-"loop": true,
+"loop": 1,
 "name": &"counterclockwise",
 "speed": 5.0
 }, {
@@ -27,7 +27,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_sj5jd")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]
@@ -40,6 +40,7 @@ scale = Vector2(1.25, 1.528)
 polygon = PackedVector2Array(0, -25.454542, -31.111109, 0, 0, 25.454542, 31.111109, 0)
 
 [node name="SelectionRect" type="ColorRect" parent="." unique_id=106729742]
+visible = false
 offset_left = -32.0
 offset_top = -32.0
 offset_right = 8.0
