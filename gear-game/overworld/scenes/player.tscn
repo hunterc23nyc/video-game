@@ -19,8 +19,13 @@ texture = ExtResource("1_3vyb7")
 position = Vector2(0.25, 0)
 shape = SubResource("RectangleShape2D_hg6wc")
 
-[node name="Inv_ui" parent="." unique_id=1125292778 instance=ExtResource("4_qlg0r")]
-offset_left = 63.0
-offset_top = -64.0
-offset_right = 187.0
-offset_bottom = 61.0
+[node name="inv_ui" parent="." unique_id=1125292778 instance=ExtResource("4_qlg0r")]
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 148.0
+offset_top = -200.0
+offset_right = 272.0
+offset_bottom = -75.0

@@ -2,8 +2,8 @@ class_name Puzzle
 extends Node2D
 
 var is_active = false
-var pos: Vector2 # The position of the upper right corner of the puzzle relative to the player on the screen
-var bounds: Vector2 # The position of the lower left corner of the puzzle relative to the player on the screen
+var pos: Vector2 
+var bounds: Vector4 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -14,4 +14,4 @@ func _process(delta: float) -> void:
 	visible = is_active
 
 func in_bounds(point: Vector2) -> bool:
-	return pos.x <= point.x && pos.y <= point.y && point.x <= bounds.x && point.y <= bounds.y
+	return point.x >= bounds.x && point.x <= bounds.y && point.y >= bounds.z && point.y <= bounds.w
