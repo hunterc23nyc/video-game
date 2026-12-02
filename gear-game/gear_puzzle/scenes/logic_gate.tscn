@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://b855ogpryi01m"]
+
+[ext_resource type="Script" uid="uid://x60c21bvxnq4" path="res://gear_puzzle/scripts/logic_gate.gd" id="1_hh31j"]
+[ext_resource type="Script" uid="uid://ddqq8fj1oolqh" path="res://gear_puzzle/scripts/logic_gate_input.gd" id="2_hh31j"]
+[ext_resource type="Texture2D" uid="uid://l3r3xd83jqhf" path="res://gear_puzzle/sprites/Cog/gear_clockwise.png" id="3_obfcn"]
+[ext_resource type="Texture2D" uid="uid://bi8obvbrtx6s8" path="res://gear_puzzle/sprites/Cog/gear_counterclockwise.png" id="4_uk4lt"]
+[ext_resource type="Texture2D" uid="uid://csreiobeoj443" path="res://gear_puzzle/sprites/Cog/gear_idle.png" id="5_uxrms"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_itykc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_obfcn")
+}],
+"loop": 1,
+"name": &"clockwise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_uk4lt")
+}],
+"loop": 1,
+"name": &"counterclockwise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_uxrms")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="LogicGate" type="Area2D" unique_id=163511537]
+script = ExtResource("1_hh31j")
+metadata/_custom_type_script = "uid://4jp4licm4or"
+
+[node name="Input1" type="Area2D" parent="." unique_id=1733885014]
+script = ExtResource("2_hh31j")
+metadata/_custom_type_script = "uid://ddqq8fj1oolqh"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Input1" unique_id=2088866833]
+position = Vector2(-24.111109, 0)
+scale = Vector2(0.765625, 1.528)
+polygon = PackedVector2Array(-1.1610012, -3.9267015, -31.111109, 0, -1.1610012, 3.9267015, 1.4512444, 0.65445024)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Input1" unique_id=376567715]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_itykc")
+animation = &"idle"
+
+[node name="Input2" type="Area2D" parent="." unique_id=717971318]
+script = ExtResource("2_hh31j")
+metadata/_custom_type_script = "uid://ddqq8fj1oolqh"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Input2" unique_id=596197263]
+position = Vector2(1, -6.9999995)
+scale = Vector2(0.2511161, 1.528)
+polygon = PackedVector2Array(-1.9911091, -30.104712, -21.902218, -15.706806, -1.9911091, -10.471204, 17.92, -14.397905)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Input2" unique_id=79928406]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_itykc")
+animation = &"idle"
+
+[node name="Input3" type="Area2D" parent="." unique_id=1744772202]
+script = ExtResource("2_hh31j")
+metadata/_custom_type_script = "uid://ddqq8fj1oolqh"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Input3" unique_id=1929654574]
+position = Vector2(-24.111109, 0)
+scale = Vector2(0.765625, 1.528)
+polygon = PackedVector2Array(62.838997, -2.617801, 58.92063, 0.65445024, 61.532875, 2.617801, 104.63491, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Input3" unique_id=687999578]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_itykc")
+animation = &"idle"
+
+[node name="Input4" type="Area2D" parent="." unique_id=1511961291]
+script = ExtResource("2_hh31j")
+metadata/_custom_type_script = "uid://ddqq8fj1oolqh"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Input4" unique_id=2088162220]
+position = Vector2(16, 16)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_itykc")
+animation = &"idle"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Input4" unique_id=1353774208]
+position = Vector2(1, -6.9999995)
+scale = Vector2(0.2511161, 1.528)
+polygon = PackedVector2Array(-3.9822218, 35.340313, -15.928887, 20.287958, 7.964444, 12.434555, 19.91111, 21.596859)

@@ -1,3 +1,4 @@
+class_name OutputGear
 extends Gear
 
 var output: Callable
