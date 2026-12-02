@@ -19,10 +19,12 @@ func _process(delta: float) -> void:
 		open_puzzle.global_position = player.position + open_puzzle.pos
 	if (Input.is_action_just_pressed("open puzzle")):
 		if (is_puzzle_open):
+			get_tree().call_group("slots", "disable_selection")
 			open_puzzle.queue_free()
 			is_puzzle_open = false
 			inv_ui.close()
 		else:
+			get_tree().call_group("slots", "enable_selection")
 			open_puzzle = gear_puzzle.instantiate()
 			open_puzzle.global_position = player.position + open_puzzle.pos
 			puzzles.add_child(open_puzzle)

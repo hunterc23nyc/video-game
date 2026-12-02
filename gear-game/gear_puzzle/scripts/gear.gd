@@ -41,13 +41,6 @@ func refresh():
 		for other_gear in get_overlapping_areas():
 			other_gear.spinning = false
 
-func select():
-	if (!unbreakable): 
-		selected = true
-
-func deselect():
-	selected = false
-
 func spin(delta: float):
 	if (spinning):
 		if (spin_clockwise): 
@@ -67,3 +60,10 @@ func return_connected_gears(checked_gears: Array[Gear]) -> Array[Gear]:
 				if (other_other_gear is Gear && gears.find(other_other_gear) == -1): 
 					gears.append(other_other_gear)
 	return gears
+	
+func select():
+	if (!unbreakable): 
+		selected = true
+
+func deselect():
+	selected = false

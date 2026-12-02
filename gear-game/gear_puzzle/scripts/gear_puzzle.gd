@@ -6,7 +6,7 @@ var item_slot: InvSlot
 
 func _ready() -> void:
 	pos = Vector2(-384,-256)
-	bounds = Vector2(384,256)
+	bounds = Vector4(0,768,0,512)
 
 func _process(delta: float) -> void:
 	if (Input.is_action_just_pressed("place gear")): place_gear()
@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 
 		
 func place_gear():
-	if (in_bounds(get_global_mouse_position())):
+	if (in_bounds(get_local_mouse_position())):
 		var pos = tilemap.local_to_map(get_local_mouse_position())
 		var overlap = false
 		for child in tilemap.get_children():
@@ -46,14 +46,13 @@ func place_gear():
 			place_on_tilemap(pos)
 
 func place_on_tilemap(pos: Vector2i):
-	print(item_slot)
 	if (item_slot != null):
 		tilemap.set_cell(pos,item_slot.item.id,Vector2i.ZERO,1)
 		item_slot.amount -= 1
 		drag_start = 1
 		
 func drag_place_gear():
-	if (in_bounds(get_global_mouse_position())):
+	if (in_bounds(get_local_mouse_position())):
 		var pos = tilemap.local_to_map(get_local_mouse_position())
 		if (drag_start == 1):
 			var overlap = false

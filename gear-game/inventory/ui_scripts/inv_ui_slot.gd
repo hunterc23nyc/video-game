@@ -6,6 +6,7 @@ extends Panel
 @onready var selection_box = $SelectionRect
 @export var slot_data: InvSlot
 var selected = false
+var can_select = false
 
 
 signal drag_data_update(new: InvSlot, original: InvSlot)
@@ -30,17 +31,6 @@ func update (slot: InvSlot):
 		
 	slot_data = slot
 		
-func select():
-	if (selected): 
-		deselect()
-	else:
-		get_tree().call_group("slots", "deselect")
-		selected = true
-		selection_box.visible = true
-
-func deselect():
-	selected = false
-	selection_box.visible = false
 	
 func _get_drag_data(at_position: Vector2) -> Variant:
 	if not slot_data.item:
@@ -61,3 +51,23 @@ func on_mouse_clicked(event: InputEvent):
 	if (event.is_action_pressed("select")):
 		select()
 		get_tree().call_group("gear_puzzle", "select_item", slot_data)
+		
+func select():
+	if (can_select):
+		if (selected): 
+			deselect()
+		else:
+			get_tree().call_group("slots", "deselect")
+			selected = true
+			selection_box.visible = true
+
+func deselect():
+	selected = false
+	selection_box.visible = false
+		
+func enable_selection():
+	can_select = true
+	
+func disable_selection():
+	get_tree().call_group("slots", "deselect")
+	can_select = false
