@@ -51,6 +51,15 @@ scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_itykc")
 animation = &"idle"
 
+[node name="SelectionRect" type="ColorRect" parent="Input1" unique_id=542655848]
+visible = false
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(1.6, 1.6)
+color = Color(0.010169194, 0.010169194, 0.010169194, 0.27450982)
+
 [node name="Input2" type="Area2D" parent="." unique_id=717971318]
 script = ExtResource("2_hh31j")
 metadata/_custom_type_script = "uid://ddqq8fj1oolqh"
@@ -64,6 +73,15 @@ polygon = PackedVector2Array(-1.9911091, -30.104712, -21.902218, -15.706806, -1.
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_itykc")
 animation = &"idle"
+
+[node name="SelectionRect" type="ColorRect" parent="Input2" unique_id=213059314]
+visible = false
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(1.6, 1.6)
+color = Color(0.010169194, 0.010169194, 0.010169194, 0.27450982)
 
 [node name="Input3" type="Area2D" parent="." unique_id=1744772202]
 script = ExtResource("2_hh31j")
@@ -79,17 +97,31 @@ scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_itykc")
 animation = &"idle"
 
-[node name="Input4" type="Area2D" parent="." unique_id=1511961291]
-script = ExtResource("2_hh31j")
-metadata/_custom_type_script = "uid://ddqq8fj1oolqh"
+[node name="SelectionRect" type="ColorRect" parent="Input3" unique_id=1365014233]
+visible = false
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(1.6, 1.6)
+color = Color(0.010169194, 0.010169194, 0.010169194, 0.27450982)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Input4" unique_id=2088162220]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1353774208]
+position = Vector2(1, -6.9999995)
+scale = Vector2(0.2511161, 1.528)
+polygon = PackedVector2Array(-3.9822218, 35.340313, -15.928887, 20.287958, 7.964444, 12.434555, 19.91111, 21.596859)
+
+[node name="SelectionRect" type="ColorRect" parent="." unique_id=859816164]
+visible = false
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(1.6, 1.6)
+color = Color(0.010169194, 0.010169194, 0.010169194, 0.27450982)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2088162220]
 position = Vector2(16, 16)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_itykc")
 animation = &"idle"
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Input4" unique_id=1353774208]
-position = Vector2(1, -6.9999995)
-scale = Vector2(0.2511161, 1.528)
-polygon = PackedVector2Array(-3.9822218, 35.340313, -15.928887, 20.287958, 7.964444, 12.434555, 19.91111, 21.596859)

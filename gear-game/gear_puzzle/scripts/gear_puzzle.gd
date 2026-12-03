@@ -46,7 +46,7 @@ func place_gear():
 			place_on_tilemap(pos)
 
 func place_on_tilemap(pos: Vector2i):
-	if (item_slot != null):
+	if (item_slot != null && item_slot.item != null):
 		tilemap.set_cell(pos,item_slot.item.id,Vector2i.ZERO,1)
 		item_slot.amount -= 1
 		drag_start = 1
