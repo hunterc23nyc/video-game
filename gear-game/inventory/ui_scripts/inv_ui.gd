@@ -24,6 +24,8 @@ func _ready():
 func update_slots():
 	for i in range(min(inv.slots.size(), grid.get_child_count())):
 		grid.get_child(i).update(inv.slots[i])
+	ResourceSaver.save(inv, "res://inventory/player_inventory.tres")
+
 
 
 		#if "i" is press open inv

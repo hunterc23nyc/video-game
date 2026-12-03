@@ -28,7 +28,7 @@ func update (slot: InvSlot):
 			amount_text.visible = true
 		amount_text.text = str(slot.amount)
 		item_visual.texture = slot.item.texture
-		
+
 	slot_data = slot
 		
 	

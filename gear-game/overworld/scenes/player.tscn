@@ -2,15 +2,30 @@
 
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://n0i24nsbnq72" path="res://overworld/scripts/player.gd" id="1_g2els"]
-[ext_resource type="Resource" uid="uid://c6e2rpqiiy4ty" path="res://inventory/player_inventory.tres" id="2_dqkch"]
+[ext_resource type="Resource" path="res://inventory/player_inventory.tres" id="2_dqkch"]
 [ext_resource type="PackedScene" uid="uid://7nxkrrkcmidr" path="res://inventory/scenes/inv_ui.tscn" id="4_qlg0r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hg6wc"]
 size = Vector2(125.5, 126)
 
 [node name="player" type="CharacterBody2D" unique_id=2074421998]
+position = Vector2(-12, 107)
 script = ExtResource("1_g2els")
 inv = ExtResource("2_dqkch")
+
+[node name="inv_ui" parent="." unique_id=1125292778 instance=ExtResource("4_qlg0r")]
+visible = false
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 145.0
+offset_top = -200.0
+offset_right = 269.0
+offset_bottom = -75.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1497037792]
 texture = ExtResource("1_3vyb7")
@@ -18,14 +33,3 @@ texture = ExtResource("1_3vyb7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1423954640]
 position = Vector2(0.25, 0)
 shape = SubResource("RectangleShape2D_hg6wc")
-
-[node name="inv_ui" parent="." unique_id=1125292778 instance=ExtResource("4_qlg0r")]
-anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 148.0
-offset_top = -200.0
-offset_right = 272.0
-offset_bottom = -75.0

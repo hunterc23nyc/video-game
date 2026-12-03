@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dvfi6x4tiavuy"]
 
 [ext_resource type="Script" uid="uid://bs0faod86576d" path="res://overworld/scripts/world.gd" id="1_62iy0"]
-[ext_resource type="Texture2D" uid="uid://ck2d4dfhucyr8" path="res://inventory/sprites/bg.png" id="2_bjnrp"]
+[ext_resource type="Texture2D" uid="uid://ck2d4dfhucyr8" path="res://inventory/Sprites/bg.png" id="2_bjnrp"]
 [ext_resource type="PackedScene" uid="uid://d1e6301qt30f3" path="res://overworld/scenes/player.tscn" id="3_7luv4"]
 [ext_resource type="PackedScene" uid="uid://q7aeclyo6a5m" path="res://inventory/items/test_item/test_item.tscn" id="4_23bkb"]
 [ext_resource type="PackedScene" uid="uid://dc5330trsgifp" path="res://inventory/items/steel/steel.tscn" id="5_w2kb3"]
@@ -190,3 +190,5 @@ position = Vector2(-293, 33)
 position = Vector2(-295, -68)
 
 [node name="Puzzles" type="Node" parent="." unique_id=1422989666]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=898715215]
