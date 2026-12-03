@@ -1,12 +1,13 @@
 extends Puzzle
 
 @onready var tilemap = $Tilemap
+@onready var background = $Background
 var drag_start = 0 # 0 = null, 1 = place, 2 = select, 3 = deselect
 var item_slot: InvSlot
 
 func _ready() -> void:
-	pos = Vector2(-384,-256)
-	bounds = Vector4(0,768,0,512)
+	bounds = tilemap.size*64
+	pos = Vector2(-bounds.x/2,-bounds.y/2)
 
 func _process(delta: float) -> void:
 	if (Input.is_action_just_pressed("place gear")): place_gear()
@@ -46,7 +47,7 @@ func place_gear():
 			place_on_tilemap(pos)
 
 func place_on_tilemap(pos: Vector2i):
-	if (item_slot != null):
+	if (item_slot != null && item_slot.item != null):
 		tilemap.set_cell(pos,item_slot.item.id,Vector2i.ZERO,1)
 		item_slot.amount -= 1
 		drag_start = 1

@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://cmusstee8malp" path="res://gear_puzzle/sprites/Tile/tile_wall.png" id="3_sp7jb"]
 [ext_resource type="PackedScene" uid="uid://buijl4tmnmnp2" path="res://gear_puzzle/scenes/driving_gear.tscn" id="4_k35ex"]
 [ext_resource type="PackedScene" uid="uid://d20hp5v52jmhn" path="res://gear_puzzle/scenes/output_gear.tscn" id="6_7bmh8"]
+[ext_resource type="PackedScene" uid="uid://b855ogpryi01m" path="res://gear_puzzle/scenes/logic_gate.tscn" id="7_ku08w"]
+[ext_resource type="Script" uid="uid://cx4e8gtiptdsj" path="res://gear_puzzle/scenes/tilemap.gd" id="8_wtqv8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sp7jb"]
 texture = ExtResource("2_ld21d")
@@ -33,12 +35,17 @@ scenes/1/scene = ExtResource("4_k35ex")
 resource_name = "Output Gear"
 scenes/1/scene = ExtResource("6_7bmh8")
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_wtqv8"]
+resource_name = "Logic Gate"
+scenes/1/scene = ExtResource("7_ku08w")
+
 [sub_resource type="TileSet" id="TileSet_yt0js"]
 tile_size = Vector2i(64, 64)
 sources/1 = SubResource("TileSetAtlasSource_ld21d")
 sources/2 = SubResource("TileSetScenesCollectionSource_ld21d")
 sources/3 = SubResource("TileSetScenesCollectionSource_sp7jb")
 sources/4 = SubResource("TileSetScenesCollectionSource_ku08w")
+sources/5 = SubResource("TileSetScenesCollectionSource_wtqv8")
 
 [node name="GearPuzzle" type="Node2D" unique_id=1679578776 groups=["gear_puzzle"]]
 script = ExtResource("1_uw55c")
@@ -48,5 +55,6 @@ tile_map_data = PackedByteArray("AAAAAAAAAwAAAAAAAAAAAAEAAwAAAAAAAAAAAAIAAwAAAAA
 tile_set = SubResource("TileSet_khro5")
 
 [node name="Tilemap" type="TileMapLayer" parent="." unique_id=332575654]
-tile_map_data = PackedByteArray("AAAAAAYAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAQAAAAAAAAACAAAAAwAAAAAAAQADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAAAAcAAQAAAAAAAAABAAcAAQAAAAAAAAADAAcAAQAAAAAAAAAEAAcAAQAAAAAAAAAFAAcAAQAAAAAAAAACAAcAAQAAAAAAAAAGAAcAAQAAAAAAAAAJAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAHAAcAAQAAAAAAAAAKAAcAAQAAAAAAAAALAAcAAQAAAAAAAAALAAYAAQAAAAAAAAALAAUAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAALAAEAAQAAAAAAAAALAAIAAQAAAAAAAAALAAMAAQAAAAAAAAALAAQAAQAAAAAAAAAIAAcAAQAAAAAAAAAJAAcABAAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAAAAAYAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAQAAAAAAAAACAAAAAwAAAAAAAQADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAAAAcAAQAAAAAAAAABAAcAAQAAAAAAAAADAAcAAQAAAAAAAAAEAAcAAQAAAAAAAAAFAAcAAQAAAAAAAAACAAcAAQAAAAAAAAAGAAcAAQAAAAAAAAAJAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAHAAcAAQAAAAAAAAAKAAcAAQAAAAAAAAALAAcAAQAAAAAAAAALAAYAAQAAAAAAAAALAAUAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAALAAEAAQAAAAAAAAALAAIAAQAAAAAAAAALAAMAAQAAAAAAAAALAAQAAQAAAAAAAAAIAAcAAQAAAAAAAAAJAAcABAAAAAAAAQAJAAYABQAAAAAAAQA=")
 tile_set = SubResource("TileSet_yt0js")
+script = ExtResource("8_wtqv8")
