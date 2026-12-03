@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://buijl4tmnmnp2" path="res://gear_puzzle/scenes/driving_gear.tscn" id="4_k35ex"]
 [ext_resource type="PackedScene" uid="uid://d20hp5v52jmhn" path="res://gear_puzzle/scenes/output_gear.tscn" id="6_7bmh8"]
 [ext_resource type="PackedScene" uid="uid://b855ogpryi01m" path="res://gear_puzzle/scenes/logic_gate.tscn" id="7_ku08w"]
+[ext_resource type="Script" uid="uid://cx4e8gtiptdsj" path="res://gear_puzzle/scenes/tilemap.gd" id="8_wtqv8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sp7jb"]
 texture = ExtResource("2_ld21d")
@@ -56,3 +57,4 @@ tile_set = SubResource("TileSet_khro5")
 [node name="Tilemap" type="TileMapLayer" parent="." unique_id=332575654]
 tile_map_data = PackedByteArray("AAAAAAYAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAQAAAAAAAAACAAAAAwAAAAAAAQADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAAAAcAAQAAAAAAAAABAAcAAQAAAAAAAAADAAcAAQAAAAAAAAAEAAcAAQAAAAAAAAAFAAcAAQAAAAAAAAACAAcAAQAAAAAAAAAGAAcAAQAAAAAAAAAJAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAHAAcAAQAAAAAAAAAKAAcAAQAAAAAAAAALAAcAAQAAAAAAAAALAAYAAQAAAAAAAAALAAUAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAALAAEAAQAAAAAAAAALAAIAAQAAAAAAAAALAAMAAQAAAAAAAAALAAQAAQAAAAAAAAAIAAcAAQAAAAAAAAAJAAcABAAAAAAAAQAJAAYABQAAAAAAAQA=")
 tile_set = SubResource("TileSet_yt0js")
+script = ExtResource("8_wtqv8")

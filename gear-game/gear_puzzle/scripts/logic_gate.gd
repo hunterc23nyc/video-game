@@ -12,8 +12,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	powered = logic.call()
-	print(input1.powered)
+	logic.call()
 	spinning = powered
 	spin(delta)
 	selection_box.visible = selected
@@ -24,20 +23,23 @@ func _process(delta: float) -> void:
 			rotation_degrees += 90
 		if (Input.is_action_just_pressed("escape")):
 			selected = false
-	if (spinning && rotation_speed == 0): refresh()
-	powered = false
 
-func and2() -> bool:
-	return input1.powered && input3.powered
+
+func return_connected_gears(checked_gears: Array[Gear]) -> Array[Gear]:
+	var gears: Array[Gear] = checked_gears
+	for other_gear in get_overlapping_areas():
+		if (other_gear is Gear && gears.find(other_gear) == -1): 
+			gears.append(other_gear)
+			for other_other_gear in other_gear.return_connected_gears(gears):
+				if (other_other_gear is Gear && gears.find(other_other_gear) == -1): 
+					gears.append(other_other_gear)
+	return gears
+
+func and2():
+	powered = input1.powered && input3.powered
 	
-func and3() -> bool:
-	return input1.powered && input2.powered && input3.powered
+func or2():
+	powered = input1.powered || input3.powered
 	
-func or2() -> bool:
-	return input1.powered || input3.powered
-	
-func or3() -> bool:
-	return input1.powered || input2.powered || input3.powered
-	
-func not2() -> bool:
-	return !input2.powered
+func not2():
+	powered = !input2.powered
