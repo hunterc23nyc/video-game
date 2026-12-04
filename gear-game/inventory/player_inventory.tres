@@ -12,7 +12,7 @@ metadata/_custom_type_script = "uid://bq3fvvplvrxen"
 [sub_resource type="Resource" id="Resource_ptr4k"]
 script = ExtResource("2_ptr4k")
 item = ExtResource("3_fi1x0")
-amount = 24
+amount = 27
 metadata/_custom_type_script = "uid://bq3fvvplvrxen"
 
 [sub_resource type="Resource" id="Resource_fi1x0"]
@@ -57,8 +57,11 @@ script = ExtResource("2_ptr4k")
 [sub_resource type="Resource" id="Resource_rdqbr"]
 script = ExtResource("2_ptr4k")
 
-[sub_resource type="Resource" id="Resource_7fytk"]
+[sub_resource type="Resource" id="Resource_cwv8g"]
 script = ExtResource("2_ptr4k")
+item = ExtResource("3_65xq6")
+amount = 12
+metadata/_custom_type_script = "uid://bq3fvvplvrxen"
 
 [sub_resource type="Resource" id="Resource_1vmji"]
 script = ExtResource("2_ptr4k")
@@ -66,11 +69,8 @@ script = ExtResource("2_ptr4k")
 [sub_resource type="Resource" id="Resource_3luym"]
 script = ExtResource("2_ptr4k")
 
-[sub_resource type="Resource" id="Resource_cwv8g"]
+[sub_resource type="Resource" id="Resource_7fytk"]
 script = ExtResource("2_ptr4k")
-item = ExtResource("3_65xq6")
-amount = 9
-metadata/_custom_type_script = "uid://bq3fvvplvrxen"
 
 [sub_resource type="Resource" id="Resource_ssuwh"]
 script = ExtResource("2_ptr4k")
@@ -233,5 +233,5 @@ script = ExtResource("2_ptr4k")
 
 [resource]
 script = ExtResource("3_ptr4k")
-slots = Array[ExtResource("2_ptr4k")]([SubResource("Resource_3rimj"), SubResource("Resource_ptr4k"), SubResource("Resource_fi1x0"), SubResource("Resource_65xq6"), SubResource("Resource_3ih0p"), SubResource("Resource_pu72b"), SubResource("Resource_x0djo"), SubResource("Resource_toog7"), SubResource("Resource_23bkb"), SubResource("Resource_w2kb3"), SubResource("Resource_cajua"), SubResource("Resource_rfny4"), SubResource("Resource_rdqbr"), SubResource("Resource_7fytk"), SubResource("Resource_1vmji"), SubResource("Resource_3luym"), SubResource("Resource_cwv8g"), SubResource("Resource_ssuwh"), SubResource("Resource_65epy"), SubResource("Resource_85x6r"), SubResource("Resource_1y2ub"), SubResource("Resource_jpodg"), SubResource("Resource_h56pq"), SubResource("Resource_tyuxm"), SubResource("Resource_h0bnd"), SubResource("Resource_rlwi4"), SubResource("Resource_u2g87"), SubResource("Resource_n2570"), SubResource("Resource_wxjkh"), SubResource("Resource_0xd7x"), SubResource("Resource_vvbiy"), SubResource("Resource_8w7sk"), SubResource("Resource_hqf2m"), SubResource("Resource_63408"), SubResource("Resource_gk6dj"), SubResource("Resource_v4n5t"), SubResource("Resource_dixsd"), SubResource("Resource_qlrat"), SubResource("Resource_m2884"), SubResource("Resource_xkg7f"), SubResource("Resource_a2a1b"), SubResource("Resource_e8ya7"), SubResource("Resource_ctrve"), SubResource("Resource_mgruv"), SubResource("Resource_hlayp"), SubResource("Resource_cibf5"), SubResource("Resource_rbyn2"), SubResource("Resource_gor6b"), SubResource("Resource_u6cjl"), SubResource("Resource_h51hv"), SubResource("Resource_kjc7t"), SubResource("Resource_rhdys"), SubResource("Resource_q1mrk"), SubResource("Resource_31d36"), SubResource("Resource_4jg2k"), SubResource("Resource_5hwkx"), SubResource("Resource_ob03g"), SubResource("Resource_u8kw8"), SubResource("Resource_v3vte"), SubResource("Resource_bipbv"), SubResource("Resource_qux5x"), SubResource("Resource_qjdis"), SubResource("Resource_sm17a"), SubResource("Resource_804mi"), SubResource("Resource_lifk4"), SubResource("Resource_q7yh4"), SubResource("Resource_qqvmg"), SubResource("Resource_7rgqb"), SubResource("Resource_jf0ji"), SubResource("Resource_hdjml")])
+slots = Array[ExtResource("2_ptr4k")]([SubResource("Resource_3rimj"), SubResource("Resource_ptr4k"), SubResource("Resource_fi1x0"), SubResource("Resource_65xq6"), SubResource("Resource_3ih0p"), SubResource("Resource_pu72b"), SubResource("Resource_x0djo"), SubResource("Resource_toog7"), SubResource("Resource_23bkb"), SubResource("Resource_w2kb3"), SubResource("Resource_cajua"), SubResource("Resource_rfny4"), SubResource("Resource_rdqbr"), SubResource("Resource_cwv8g"), SubResource("Resource_1vmji"), SubResource("Resource_3luym"), SubResource("Resource_7fytk"), SubResource("Resource_ssuwh"), SubResource("Resource_65epy"), SubResource("Resource_85x6r"), SubResource("Resource_1y2ub"), SubResource("Resource_jpodg"), SubResource("Resource_h56pq"), SubResource("Resource_tyuxm"), SubResource("Resource_h0bnd"), SubResource("Resource_rlwi4"), SubResource("Resource_u2g87"), SubResource("Resource_n2570"), SubResource("Resource_wxjkh"), SubResource("Resource_0xd7x"), SubResource("Resource_vvbiy"), SubResource("Resource_8w7sk"), SubResource("Resource_hqf2m"), SubResource("Resource_63408"), SubResource("Resource_gk6dj"), SubResource("Resource_v4n5t"), SubResource("Resource_dixsd"), SubResource("Resource_qlrat"), SubResource("Resource_m2884"), SubResource("Resource_xkg7f"), SubResource("Resource_a2a1b"), SubResource("Resource_e8ya7"), SubResource("Resource_ctrve"), SubResource("Resource_mgruv"), SubResource("Resource_hlayp"), SubResource("Resource_cibf5"), SubResource("Resource_rbyn2"), SubResource("Resource_gor6b"), SubResource("Resource_u6cjl"), SubResource("Resource_h51hv"), SubResource("Resource_kjc7t"), SubResource("Resource_rhdys"), SubResource("Resource_q1mrk"), SubResource("Resource_31d36"), SubResource("Resource_4jg2k"), SubResource("Resource_5hwkx"), SubResource("Resource_ob03g"), SubResource("Resource_u8kw8"), SubResource("Resource_v3vte"), SubResource("Resource_bipbv"), SubResource("Resource_qux5x"), SubResource("Resource_qjdis"), SubResource("Resource_sm17a"), SubResource("Resource_804mi"), SubResource("Resource_lifk4"), SubResource("Resource_q7yh4"), SubResource("Resource_qqvmg"), SubResource("Resource_7rgqb"), SubResource("Resource_jf0ji"), SubResource("Resource_hdjml")])
 metadata/_custom_type_script = "uid://dfwq04vu7pn87"
