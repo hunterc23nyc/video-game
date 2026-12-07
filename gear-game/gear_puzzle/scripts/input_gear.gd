@@ -1,4 +1,4 @@
-class_name DrivingGear
+class_name InputGear
 extends Gear
 
 

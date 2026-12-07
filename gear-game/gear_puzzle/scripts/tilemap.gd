@@ -2,59 +2,91 @@ extends TileMapLayer
 
 @export var background: TileMapLayer
 @export var size: Vector2i
-# Called when the node enters the scene tree for the first time.
+var inputs: Array[InputGear]
+var outputs: Array[OutputGear]
+
 func _ready() -> void:
 	create_stage()
-	create_inputs(1,5,1)
+	create_inputs(3,1)
+	create_outputs(1)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if (inputs.is_empty() && outputs.is_empty()): assign_gear_types()
+	elif (inputs.is_empty() || outputs.is_empty()): print("Error: Either the inputs or outputs were not generated correctly!")
 
-func create_inputs(r_inputs: int, c_inputs: int, l_inputs: int):
-	var rl_length = size.y - 2
-	var c_length = size.x - 2
-	if (r_inputs > rl_length || c_inputs > c_length || l_inputs > rl_length):
-		print("Error: Too many inputs on at least one side!")
-	elif (ugly_input_side(r_inputs,rl_length) || ugly_input_side(l_inputs,rl_length) || ugly_input_center(c_inputs,c_length)):
-		print("Warning: On at least one side, the input distribution would be ugly!")
-	else:
-		var r_start = (rl_length + 1)/2 - (r_inputs + 1)/2 + 1
-		for i in r_inputs:
-			set_cell(Vector2i(size.x-1,r_start+(2*i)),2,Vector2i.ZERO,0)
-		var l_start = (rl_length + 1)/2 - (l_inputs + 1)/2 + 1
-		for i in l_inputs:
-			set_cell(Vector2i(0,l_start+(2*i)),2,Vector2i.ZERO,0)
-		var spacing = (c_length+1)/c_inputs
-		var center_spacing = spacing
-		if (c_length % 2 == 0 && spacing % 2 == 0): center_spacing += 1
-		var c_start = (c_length + 1)/2 - (c_inputs + 1)/2 - 1
-		if (c_length % 2 == 1): c_start += 2
-		for i in c_inputs:
-			if (c_inputs % 2 == 0 && c_inputs / 2 <= i):
-				set_cell(Vector2i(c_start+center_spacing+(spacing*(i-1)),0),2,Vector2i.ZERO,0)
-			else:
-				set_cell(Vector2i(c_start+(spacing*i),0),2,Vector2i.ZERO,0)
-	
+
+
 func create_stage():
 	for x in size.x:
 		for y in size.y:
 			if (is_edge(x,y)):
 				set_cell(Vector2i(x,y),1,Vector2i.ZERO,0)
 			background.set_cell(Vector2i(x,y),1,Vector2i.ZERO,0)
-			
-			
-			
+func create_and_distribute_inputs(inputs: int):
+	var c_length = size.x - 2
+	var rl_length = size.y - 2
+	var total_length = c_length + 2*rl_length
+	match (inputs % 3):
+		0:
+			create_inputs(inputs/3,inputs/3)
+func create_inputs(c_inputs: int, rl_inputs: int):
+	var c_length = size.x - 2
+	var c_start = c_length/2 + 1
+	var rl_length = size.y - 2
+	var rl_start = (rl_length+1)/2-rl_inputs+1
+	if (rl_inputs > (rl_length+1)/2 || c_inputs > (c_length+1)/2):
+		print("Error: Too many inputs on at least one side!")
+	elif (c_length % 2 == 0 && c_inputs % 2 == 1):
+		print("Error: Uneven input distribution!")
+	else:
+		for i in rl_inputs:
+			add_input(Vector2i(size.x-1,rl_start+2*i))
+			add_input(Vector2i(0,rl_start+2*i))
+		var diff = c_inputs % 2 - 1
+		for i in c_inputs:
+			if (i % 2 == 0):
+				if (c_length % 2 == 0):
+					if (c_inputs <= c_length/3): diff = c_inputs % 2 + i/2 - 1
+					add_input(Vector2i(c_start+i+diff+2,0))
+					add_input(Vector2i(c_start-i-diff-3,0))
+				else:
+					if (c_inputs <= c_length/3): diff = c_inputs % 2 - i/2 - 1
+					add_input(Vector2i(c_start+i-diff,0))
+					add_input(Vector2i(c_start-i+diff,0))
+func create_outputs(c_inputs: int):
+	var c_length = size.x - 2
+	var c_start = c_length/2 + 1
+	if c_inputs > (c_length+1)/2:
+		print("Error: Too many outputs on at least one side!")
+	elif (c_length % 2 == 0 && c_inputs % 2 == 1):
+		print("Error: Uneven output distribution!")
+	else:
+		var diff = c_inputs % 2 - 1
+		for i in c_inputs:
+			if (i % 2 == 0):
+				if (c_length % 2 == 0):
+					if (c_inputs <= c_length/3): diff = c_inputs % 2 + i/2 - 1
+					add_output(Vector2i(c_start+i+diff+2,size.y-1))
+					add_output(Vector2i(c_start-i-diff-3,size.y-1))
+				else:
+					if (c_inputs <= c_length/3): diff = c_inputs % 2 - i/2 - 1
+					add_output(Vector2i(c_start+i-diff,size.y-1))
+					add_output(Vector2i(c_start-i+diff,size.y-1))
+
+func add_input(pos: Vector2i):
+	set_cell(pos,3,Vector2i.ZERO,1)
+func add_output(pos: Vector2i):
+	set_cell(pos,4,Vector2i.ZERO,1)
+func assign_gear_types():
+	for gear in get_children():
+		if (gear is InputGear):
+			inputs.append(gear)
+			if (gear.pos.x == size.x-1): gear.rotation_degrees = 90
+			if (gear.pos.x == 0): gear.rotation_degrees = 270
+		elif (gear is OutputGear):
+			outputs.append(gear)
+		
+
+
 func is_edge(x: int, y: int) -> bool:
 	return x == 0 || x == size.x-1 || y == 0 || y == size.y-1
-	
-func ugly_input_side(inputs: int, length: int) -> bool:
-	if (length % 2 == 0):
-		return inputs > length/2
-	else:
-		return inputs > length/2 + 1
-
-func ugly_input_center(inputs: int, length: int) -> bool:
-	if (inputs % 2 != length % 2): return true
-	return false

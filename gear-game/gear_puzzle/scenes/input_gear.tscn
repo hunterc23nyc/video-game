@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://buijl4tmnmnp2"]
 
-[ext_resource type="Script" uid="uid://b713qey7jdvhp" path="res://gear_puzzle/scripts/driving_gear.gd" id="1_2noqi"]
-[ext_resource type="Texture2D" uid="uid://l3r3xd83jqhf" path="res://gear_puzzle/sprites/Cog/gear_clockwise.png" id="1_7vqia"]
-[ext_resource type="Texture2D" uid="uid://bi8obvbrtx6s8" path="res://gear_puzzle/sprites/Cog/gear_counterclockwise.png" id="2_2noqi"]
-[ext_resource type="Texture2D" uid="uid://csreiobeoj443" path="res://gear_puzzle/sprites/Cog/gear_idle.png" id="3_p1235"]
+[ext_resource type="Script" uid="uid://b713qey7jdvhp" path="res://gear_puzzle/scripts/input_gear.gd" id="1_il2tm"]
+[ext_resource type="Texture2D" uid="uid://l3r3xd83jqhf" path="res://gear_puzzle/sprites/Cog/gear_clockwise.png" id="2_vvxr3"]
+[ext_resource type="Texture2D" uid="uid://bi8obvbrtx6s8" path="res://gear_puzzle/sprites/Cog/gear_counterclockwise.png" id="3_8v3i6"]
+[ext_resource type="Texture2D" uid="uid://csreiobeoj443" path="res://gear_puzzle/sprites/Cog/gear_idle.png" id="4_oqk63"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fxbft"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_7vqia")
+"texture": ExtResource("2_vvxr3")
 }],
 "loop": 1,
 "name": &"clockwise",
@@ -17,7 +17,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_2noqi")
+"texture": ExtResource("3_8v3i6")
 }],
 "loop": 1,
 "name": &"counterclockwise",
@@ -25,15 +25,15 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_p1235")
+"texture": ExtResource("4_oqk63")
 }],
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]
 
-[node name="driving_gear" type="Area2D" unique_id=369689888]
-script = ExtResource("1_2noqi")
+[node name="InputGear" type="Area2D" unique_id=369689888]
+script = ExtResource("1_il2tm")
 unbreakable = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1779249557]

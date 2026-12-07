@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cvtc38le55x0b" path="res://gear_puzzle/sprites/Tile/tile_empty.png" id="2_ld21d"]
 [ext_resource type="PackedScene" uid="uid://ds8ae6b166kri" path="res://gear_puzzle/scenes/gear.tscn" id="3_flni6"]
 [ext_resource type="Texture2D" uid="uid://cmusstee8malp" path="res://gear_puzzle/sprites/Tile/tile_wall.png" id="3_sp7jb"]
-[ext_resource type="PackedScene" uid="uid://buijl4tmnmnp2" path="res://gear_puzzle/scenes/driving_gear.tscn" id="4_k35ex"]
+[ext_resource type="PackedScene" uid="uid://buijl4tmnmnp2" path="res://gear_puzzle/scenes/input_gear.tscn" id="4_k35ex"]
 [ext_resource type="PackedScene" uid="uid://d20hp5v52jmhn" path="res://gear_puzzle/scenes/output_gear.tscn" id="6_7bmh8"]
 [ext_resource type="PackedScene" uid="uid://b855ogpryi01m" path="res://gear_puzzle/scenes/logic_gate.tscn" id="7_ku08w"]
 [ext_resource type="Script" uid="uid://cx4e8gtiptdsj" path="res://gear_puzzle/scripts/tilemap.gd" id="8_wtqv8"]
@@ -28,8 +28,10 @@ resource_name = "Gear"
 scenes/1/scene = ExtResource("3_flni6")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_sp7jb"]
-resource_name = "Driving Gear"
+resource_name = "Input Gear"
 scenes/1/scene = ExtResource("4_k35ex")
+scenes/2/scene = ExtResource("4_k35ex")
+scenes/3/scene = ExtResource("4_k35ex")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ku08w"]
 resource_name = "Output Gear"
@@ -57,4 +59,4 @@ tile_set = SubResource("TileSet_khro5")
 tile_set = SubResource("TileSet_yt0js")
 script = ExtResource("8_wtqv8")
 background = NodePath("../Background")
-size = Vector2i(13, 8)
+size = Vector2i(9, 8)
