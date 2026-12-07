@@ -14,21 +14,12 @@ func _process(delta: float) -> void:
 	if (inputs.is_empty() && outputs.is_empty()): assign_gear_types()
 	elif (inputs.is_empty() || outputs.is_empty()): print("Error: Either the inputs or outputs were not generated correctly!")
 
-
-
 func create_stage():
 	for x in size.x:
 		for y in size.y:
 			if (is_edge(x,y)):
 				set_cell(Vector2i(x,y),1,Vector2i.ZERO,0)
 			background.set_cell(Vector2i(x,y),1,Vector2i.ZERO,0)
-func create_and_distribute_inputs(inputs: int):
-	var c_length = size.x - 2
-	var rl_length = size.y - 2
-	var total_length = c_length + 2*rl_length
-	match (inputs % 3):
-		0:
-			create_inputs(inputs/3,inputs/3)
 func create_inputs(c_inputs: int, rl_inputs: int):
 	var c_length = size.x - 2
 	var c_start = c_length/2 + 1
