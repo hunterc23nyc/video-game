@@ -8,10 +8,12 @@ extends Control
 var is_open = false
 var slot = preload("res://inventory/scenes/inv_ui_slot.tscn")
 
+
 func _ready():
 	inv_bg.size = Vector2(200,DisplayServer.window_get_size().y)
-	print(DisplayServer.window_get_size().x)
 	$".".position = Vector2(DisplayServer.window_get_size().x/2-200,-DisplayServer.window_get_size().y/2)
+	
+	#create each inv slot
 	for i in range(totalslots):
 		var new_slot = slot.instantiate()
 		grid.add_child(new_slot)
@@ -26,9 +28,7 @@ func update_slots():
 		grid.get_child(i).update(inv.slots[i])
 	ResourceSaver.save(inv, "res://inventory/player_inventory.tres")
 
-
-
-		#if "i" is press open inv
+#if "e" is press open inv
 func _process(delta): 
 	if Input.is_action_just_pressed("Inv"):
 		if is_open:
@@ -60,3 +60,6 @@ func drag_data_update(new: InvSlot, original: InvSlot):
 		inv.slots[new_index] = original
 		inv.slots[old_index] = new
 		update_slots()
+		
+func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
+	return true
