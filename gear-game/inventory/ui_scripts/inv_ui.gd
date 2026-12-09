@@ -5,9 +5,9 @@ extends Control
 @onready var grid = $NinePatchRect/GridContainer
 @onready var inv_bg = $NinePatchRect
 @export var totalslots: int
+
 var is_open = false
 var slot = preload("res://inventory/scenes/inv_ui_slot.tscn")
-
 
 func _ready():
 	inv_bg.size = Vector2(200,DisplayServer.window_get_size().y)
@@ -30,7 +30,7 @@ func update_slots():
 
 #if "e" is press open inv
 func _process(delta): 
-	if Input.is_action_just_pressed("Inv"):
+	if Input.is_action_just_pressed("e"):
 		if is_open:
 			close()
 		else:

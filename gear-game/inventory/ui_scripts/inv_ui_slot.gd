@@ -5,9 +5,9 @@ extends Panel
 @onready var amount_text: Label = $CenterContainer/Panel/Label
 @onready var selection_box = $SelectionRect
 @export var slot_data: InvSlot
+
 var selected = false
 var can_select = false
-
 
 signal drag_data_update(new: InvSlot, original: InvSlot)
 
@@ -31,21 +31,6 @@ func update (slot: InvSlot):
 
 	slot_data = slot
 		
-	
-func _get_drag_data(at_position: Vector2) -> Variant:
-	if not slot_data.item:
-		print("empty slot")
-		return null
-	var preview = $CenterContainer/Panel.duplicate()
-	set_drag_preview(preview)
-	return self
-		
-func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
-		return true
-	
-func _drop_data(at_position: Vector2, data: Variant) -> void:
-	print("dropped")
-	drag_data_update.emit(self.slot_data, data.slot_data)
 	
 func on_mouse_clicked(event: InputEvent):
 	if (event.is_action_pressed("select")):
@@ -71,3 +56,19 @@ func enable_selection():
 func disable_selection():
 	get_tree().call_group("slots", "deselect")
 	can_select = false
+	
+func _get_drag_data(at_position: Vector2) -> Variant:
+	if not slot_data.item:
+		print("empty slot")
+		return null
+	var preview = $CenterContainer/Panel.duplicate()
+	set_drag_preview(preview)
+	return self
+		
+func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
+		return true
+	
+func _drop_data(at_position: Vector2, data: Variant) -> void:
+	print("dropped")
+	drag_data_update.emit(self.slot_data, data.slot_data)
+	
