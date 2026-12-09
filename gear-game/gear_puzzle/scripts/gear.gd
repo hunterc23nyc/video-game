@@ -1,18 +1,14 @@
 class_name Gear
 extends Area2D
-#Sprite
 @onready var sprite = $AnimatedSprite2D
 @onready var selection_box = $SelectionRect
 var spin_clockwise: bool
-# Power
-var powered = false # Whether the gear has been powered this frame.
-var spinning = false # If this gear is spinning.
-var rotation_speed: int # This gear's rotation speed. Should be the inverse of rotation speeds of adjacent gears.
-# Selection
-@export var unbreakable: bool # If this gear can be destroyed by clicking.
-var selected = false # If this gear is selected.
+var powered = false
+var spinning = false
+var rotation_speed: int
+@export var unbreakable: bool
+var selected = false
 var deleted = false
-# Other
 var pos: Vector2i
 
 func _ready():

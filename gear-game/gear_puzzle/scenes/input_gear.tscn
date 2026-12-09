@@ -34,7 +34,6 @@ animations = [{
 
 [node name="InputGear" type="Area2D" unique_id=369689888]
 script = ExtResource("1_il2tm")
-unbreakable = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1779249557]
 scale = Vector2(1.25, 1.528)
