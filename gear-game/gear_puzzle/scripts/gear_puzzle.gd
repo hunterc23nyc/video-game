@@ -6,8 +6,7 @@ var drag_start = 0 # 0 = null, 1 = place, 2 = select, 3 = deselect
 var item_slot: InvSlot
 
 func _ready() -> void:
-	bounds = tilemap.size*64
-	pos = Vector2(-bounds.x/2,-bounds.y/2)
+	pass
 
 func _process(delta: float) -> void:
 	if (Input.is_action_just_pressed("place gear")): place_gear()
@@ -18,7 +17,6 @@ func _process(delta: float) -> void:
 			tilemap.set_cell(child.pos,-1,Vector2i.ZERO,1)
 			item_slot.amount += 1
 			child.queue_free()
-
 		
 func place_gear():
 	if (in_bounds(get_local_mouse_position())):
@@ -74,3 +72,10 @@ func drag_place_gear():
 
 func select_item(inv_slot: InvSlot):
 	item_slot = inv_slot
+
+func create_tilemap(size: Vector2i, inputs: int, outputs: int):
+	if not is_inside_tree():
+		await self.ready
+	tilemap.create(size,inputs,outputs)
+	bounds = size*64
+	pos = Vector2(-bounds.x/2,-bounds.y/2)

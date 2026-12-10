@@ -26,6 +26,21 @@ func _process(delta: float) -> void:
 		else:
 			get_tree().call_group("slots", "enable_selection")
 			open_puzzle = gear_puzzle.instantiate()
+			open_puzzle.create_tilemap(Vector2i(11,8),3,1)
+			open_puzzle.global_position = player.position + open_puzzle.pos
+			puzzles.add_child(open_puzzle)
+			is_puzzle_open = true
+			inv_ui.open()
+	if (Input.is_action_just_pressed("begin crafting")):
+		if (is_puzzle_open):
+			get_tree().call_group("slots", "disable_selection")
+			open_puzzle.queue_free()
+			is_puzzle_open = false
+			inv_ui.close()
+		else:
+			get_tree().call_group("slots", "enable_selection")
+			open_puzzle = gear_puzzle.instantiate()
+			open_puzzle.create_tilemap(Vector2i(5,5),3,1)
 			open_puzzle.global_position = player.position + open_puzzle.pos
 			puzzles.add_child(open_puzzle)
 			is_puzzle_open = true

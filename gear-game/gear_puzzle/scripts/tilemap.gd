@@ -1,20 +1,22 @@
 extends TileMapLayer
 
 @export var background: TileMapLayer
-@export var size: Vector2i
+var size: Vector2i = Vector2i(0,0)
 var inputs: Array[InputGear]
 var outputs: Array[OutputGear]
 
 func _ready() -> void:
-	create_stage()
-	create_inputs(3,1)
-	create_outputs(1)
+	pass
 
 func _process(delta: float) -> void:
 	if (inputs.is_empty() && outputs.is_empty()): assign_gear_types()
 	elif (inputs.is_empty() || outputs.is_empty()): print("Error: Either the inputs or outputs were not generated correctly!")
-
-
+	
+func create(size: Vector2i, inputs: int, outputs: int):
+	self.size = size
+	create_stage()
+	create_and_distribute_inputs(inputs)
+	create_outputs(outputs)
 
 func create_stage():
 	for x in size.x:
@@ -86,7 +88,5 @@ func assign_gear_types():
 		elif (gear is OutputGear):
 			outputs.append(gear)
 		
-
-
 func is_edge(x: int, y: int) -> bool:
 	return x == 0 || x == size.x-1 || y == 0 || y == size.y-1
