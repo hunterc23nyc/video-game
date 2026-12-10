@@ -3,7 +3,6 @@ extends Area2D
 @onready var sprite = $AnimatedSprite2D
 @onready var selection_box = $SelectionRect
 var spin_clockwise: bool
-var powered = false
 var spinning = false
 var rotation_speed: int
 @export var unbreakable: bool
@@ -19,7 +18,6 @@ func _ready():
 	else: rotation_speed = -2
 	
 func _process(delta: float) -> void:
-	spinning = powered
 	spin(delta)
 	selection_box.visible = selected
 	if (selected):
@@ -30,7 +28,7 @@ func _process(delta: float) -> void:
 		if (Input.is_action_just_pressed("escape")):
 			selected = false
 	if (spinning && rotation_speed == 0): refresh()
-	powered = false
+	spinning = false
 
 func refresh():
 	if !spinning:

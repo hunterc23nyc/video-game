@@ -11,14 +11,13 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	spinning = powered
 	spin(delta)
-	powered = false
+	spinning = false
 
 func select(): pass
 
 func deselect(): pass
 
 func return_connected_gears(checked_gears: Array[Gear]) -> Array[Gear]:
-	if (get_parent().powered): return get_parent().return_connected_gears(checked_gears)
+	if (get_parent().spinning): return get_parent().return_connected_gears(checked_gears)
 	else: return []

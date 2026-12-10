@@ -30,7 +30,7 @@ func power():
 				if (other_other_gear is Gear && gears.find(other_other_gear) == -1): 
 					gears.append(other_other_gear)
 	for gear in gears:
-		gear.powered = true
+		gear.spinning = true
 		
 func return_connected_gears(_checked_gears: Array[Gear]):
 	return []

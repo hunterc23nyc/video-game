@@ -13,7 +13,6 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	logic.call()
-	spinning = powered
 	spin(delta)
 	selection_box.visible = selected
 	if (selected):
@@ -36,10 +35,10 @@ func return_connected_gears(checked_gears: Array[Gear]) -> Array[Gear]:
 	return gears
 
 func and2():
-	powered = input1.powered && input3.powered
+	spinning = input1.spinning && input3.spinning
 	
 func or2():
-	powered = input1.powered || input3.powered
+	spinning = input1.spinning || input3.spinning
 	
 func not2():
-	powered = !input2.powered
+	spinning = !input2.spinning
