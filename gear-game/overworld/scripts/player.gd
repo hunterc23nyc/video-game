@@ -6,10 +6,10 @@ var can_move = true
 
 
 func _physics_process(delta):
-		if (can_move):
-			var direction = Input.get_vector("left", "right", "up", "down")
-			velocity = direction * SPEED
-			move_and_slide()
+	if (can_move):
+		var direction = Input.get_vector("a", "d", "w", "s")
+		velocity = direction * SPEED
+		move_and_slide()
 		
 func player():
 	pass
