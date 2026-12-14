@@ -3,16 +3,17 @@ extends Gear
 @onready var input1 = $Input1
 @onready var input2 = $Input2
 @onready var input3 = $Input3
-var logic: Callable
+var logic
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
-	logic = func(): not2()
+	logic = func(): nor(input1.spinning, input2.spinning, input3.spinning)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	logic.call()
+	spinning = logic.call()
+	print(logic.call())
 	spin(delta)
 	selection_box.visible = selected
 	if (selected):
@@ -34,11 +35,9 @@ func return_connected_gears(checked_gears: Array[Gear]) -> Array[Gear]:
 					gears.append(other_other_gear)
 	return gears
 
-func and2():
-	spinning = input1.spinning && input3.spinning
+func nand(x: bool, y: bool, z: bool) -> bool: 
+	return !(x && y && z)
+
+func nor(x: bool, y: bool, z: bool) -> bool:
+	return !(x || y || z)
 	
-func or2():
-	spinning = input1.spinning || input3.spinning
-	
-func not2():
-	spinning = !input2.spinning
