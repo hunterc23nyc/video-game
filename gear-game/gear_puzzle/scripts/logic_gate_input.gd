@@ -19,5 +19,4 @@ func select(): pass
 func deselect(): pass
 
 func return_connected_gears(checked_gears: Array[Gear]) -> Array[Gear]:
-	if (get_parent().spinning): return get_parent().return_connected_gears(checked_gears)
-	else: return []
+	return []

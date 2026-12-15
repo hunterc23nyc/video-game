@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dgt135ut43t3j"]
+
+[ext_resource type="Script" uid="uid://dngwtbusfnunk" path="res://gear_puzzle/scripts/diode.gd" id="1_vss7i"]
+[ext_resource type="Texture2D" uid="uid://l3r3xd83jqhf" path="res://gear_puzzle/sprites/Cog/gear_clockwise.png" id="2_rld1k"]
+[ext_resource type="Texture2D" uid="uid://bi8obvbrtx6s8" path="res://gear_puzzle/sprites/Cog/gear_counterclockwise.png" id="3_yrstu"]
+[ext_resource type="Texture2D" uid="uid://csreiobeoj443" path="res://gear_puzzle/sprites/Cog/gear_idle.png" id="4_nkwl1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tfddg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rld1k")
+}],
+"loop": 1,
+"name": &"clockwise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_yrstu")
+}],
+"loop": 1,
+"name": &"counterclockwise",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_nkwl1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Diode" type="Area2D" unique_id=998922872]
+script = ExtResource("1_vss7i")
+metadata/_custom_type_script = "uid://4jp4licm4or"
+
+[node name="SelectionRect" type="ColorRect" parent="." unique_id=54417498]
+visible = false
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(1.6, 1.6)
+color = Color(0.010169194, 0.010169194, 0.010169194, 0.27450982)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1839191889]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_tfddg")
+animation = &"idle"
+
+[node name="Input" type="CollisionPolygon2D" parent="." unique_id=1942617099]
+position = Vector2(-1, -38)
+scale = Vector2(1.25, 0.93587506)
+polygon = PackedVector2Array(0, -25.454542, -8.800001, -2.013483, 0, 25.454542, 12.800001, 0.12355423)
+
+[node name="InputRect" type="ColorRect" parent="." unique_id=1203910255]
+offset_left = -32.0
+offset_right = 32.0
+offset_bottom = 16.0
+color = Color(0, 0.25882354, 1, 1)
+
+[node name="OutputRect" type="ColorRect" parent="." unique_id=1302503643]
+offset_left = -32.0
+offset_top = -16.0
+offset_right = 32.0
+color = Color(1, 1, 0.19215687, 1)
+
+[node name="Output" type="CollisionPolygon2D" parent="OutputRect" unique_id=56727833]
+position = Vector2(33, 46)
+scale = Vector2(1.5625, 0.8758621)
+polygon = PackedVector2Array(0, -25.454542, -10.24, -5.722046e-06, 0, 25.454542, 8.959999, 1.1417255)

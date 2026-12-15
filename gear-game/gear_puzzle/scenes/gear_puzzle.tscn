@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://buijl4tmnmnp2" path="res://gear_puzzle/scenes/input_gear.tscn" id="4_k35ex"]
 [ext_resource type="PackedScene" uid="uid://d20hp5v52jmhn" path="res://gear_puzzle/scenes/output_gear.tscn" id="6_7bmh8"]
 [ext_resource type="PackedScene" uid="uid://b855ogpryi01m" path="res://gear_puzzle/scenes/logic_gate.tscn" id="7_ku08w"]
+[ext_resource type="PackedScene" uid="uid://dgt135ut43t3j" path="res://gear_puzzle/scenes/diode.tscn" id="8_psmx3"]
 [ext_resource type="Script" uid="uid://cx4e8gtiptdsj" path="res://gear_puzzle/scripts/tilemap.gd" id="8_wtqv8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sp7jb"]
@@ -41,6 +42,10 @@ scenes/1/scene = ExtResource("6_7bmh8")
 resource_name = "Logic Gate"
 scenes/1/scene = ExtResource("7_ku08w")
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ryi8m"]
+resource_name = "Diode"
+scenes/1/scene = ExtResource("8_psmx3")
+
 [sub_resource type="TileSet" id="TileSet_yt0js"]
 tile_size = Vector2i(64, 64)
 sources/1 = SubResource("TileSetAtlasSource_ld21d")
@@ -48,6 +53,7 @@ sources/2 = SubResource("TileSetScenesCollectionSource_ld21d")
 sources/3 = SubResource("TileSetScenesCollectionSource_sp7jb")
 sources/4 = SubResource("TileSetScenesCollectionSource_ku08w")
 sources/5 = SubResource("TileSetScenesCollectionSource_wtqv8")
+sources/6 = SubResource("TileSetScenesCollectionSource_ryi8m")
 
 [node name="GearPuzzle" type="Node2D" unique_id=1679578776 groups=["gear_puzzle"]]
 script = ExtResource("1_uw55c")
