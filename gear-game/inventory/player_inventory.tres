@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="Inv" format=3]
+[gd_resource type="Resource" script_class="Inv" format=3 uid="uid://o58who8pvvw7"]
 
-[ext_resource type="Script" path="res://inventory/inventory_scripts/inv_slot.gd" id="2_ptr4k"]
-[ext_resource type="Resource" path="res://inventory/items/steel/steel.tres" id="3_65xq6"]
-[ext_resource type="Resource" path="res://inventory/items/test_item/test_item.tres" id="3_fi1x0"]
-[ext_resource type="Script" path="res://inventory/inventory_scripts/inventory.gd" id="3_ptr4k"]
+[ext_resource type="Script" uid="uid://bq3fvvplvrxen" path="res://inventory/inventory_scripts/inv_slot.gd" id="2_ptr4k"]
+[ext_resource type="Resource" uid="uid://3s4rlnb14nlk" path="res://inventory/items/steel/steel.tres" id="3_65xq6"]
+[ext_resource type="Resource" uid="uid://dra72ffhww5j6" path="res://inventory/items/test_item/test_item.tres" id="3_fi1x0"]
+[ext_resource type="Script" uid="uid://dfwq04vu7pn87" path="res://inventory/inventory_scripts/inventory.gd" id="3_ptr4k"]
 
 [sub_resource type="Resource" id="Resource_3rimj"]
 script = ExtResource("2_ptr4k")

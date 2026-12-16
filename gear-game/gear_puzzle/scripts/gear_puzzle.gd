@@ -5,6 +5,9 @@ extends Puzzle
 var drag_start = 0 # 0 = null, 1 = place, 2 = select, 3 = deselect
 var item_slot: InvSlot
 
+
+signal save_scene(scene: PackedScene)
+
 func _ready() -> void:
 	pass
 
@@ -79,3 +82,13 @@ func create_tilemap(size: Vector2i, inputs: int, outputs: int):
 	tilemap.create(size,inputs,outputs)
 	bounds = size*64
 	pos = Vector2(-bounds.x/2,-bounds.y/2)
+	
+
+func _on_save_scene(scene: PackedScene) -> void:
+	print(scene)
+
+
+func _on_button_pressed() -> void:
+	var packed = PackedScene.new()
+	packed.pack(self)
+	save_scene.emit(packed)
