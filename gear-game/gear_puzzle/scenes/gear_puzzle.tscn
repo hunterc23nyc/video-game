@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b855ogpryi01m" path="res://gear_puzzle/scenes/logic_gate.tscn" id="7_ku08w"]
 [ext_resource type="PackedScene" uid="uid://dgt135ut43t3j" path="res://gear_puzzle/scenes/diode.tscn" id="8_psmx3"]
 [ext_resource type="Script" uid="uid://cx4e8gtiptdsj" path="res://gear_puzzle/scripts/tilemap.gd" id="8_wtqv8"]
+[ext_resource type="Script" uid="uid://0fbfkv6gq2i8" path="res://gear_puzzle/scripts/logic_table.gd" id="10_ryi8m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sp7jb"]
 texture = ExtResource("2_ld21d")
@@ -91,6 +92,10 @@ offset_right = -14.0
 offset_bottom = 531.0
 text = "SUBMIT"
 script = SubResource("GDScript_psmx3")
+
+[node name="LogicTable" type="Node" parent="." unique_id=707976861]
+script = ExtResource("10_ryi8m")
+criteria = Array[String](["1,!2+3"])
 
 [connection signal="save_scene" from="." to="." method="_on_save_scene"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
