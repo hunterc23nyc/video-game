@@ -85,8 +85,23 @@ func create_tilemap(size: Vector2i, inputs: int, outputs: int):
 	
 
 func _on_save_scene(scene: PackedScene) -> void:
-	print(scene)
+	print(input_bin_array())
 
+func input_bin_array() -> Array[String]:
+	var inputs = tilemap.inputs
+	var table: Array[String]
+	for i in pow(2,inputs.size()):
+		table.append("")
+	for y in inputs.size():
+		var denominator = pow(2,inputs.size()-y-1)
+		for x in table.size():
+			table[x] += str((ceili((x+1)/denominator) + 1) % 2)
+	return table
+	
+func output_bin_array() -> Array[String]:
+	var outputs = tilemap.outputs
+	var table: Array[String]
+	return table
 
 func _on_button_pressed() -> void:
 	var packed = PackedScene.new()

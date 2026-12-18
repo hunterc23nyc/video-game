@@ -7,10 +7,8 @@ var logic_table: Array[Array]
 func _ready() -> void:
 	for criterion in criteria:
 		var terms = criterion.split("+")
-		print(terms)
 		for term in terms:
 			var products = term.split(",")
-			print(products)
 			var is_term_true: bool = true
 			for product in products:
 				if !evaluate_product(product):
@@ -18,7 +16,8 @@ func _ready() -> void:
 					break
 
 func evaluate_product(product: String) -> bool:
-	if (product.contains())
+	if (product.contains("!")): return false
+	return true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
