@@ -109,8 +109,8 @@ func output_bin_array() -> Array[String]:
 		var row = input_array[y].split("")
 		for x in row.size():
 			inputs[x].spinning = row[x] == "1"
-		if (outputs[0].spinning): table[y] += str(1)
-		else: table[y] += str(0)
+		if (outputs[0].spinning): table[y] += "1"
+		else: table[y] += "0"
 	return table
 
 func _on_button_pressed() -> void:
