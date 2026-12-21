@@ -85,7 +85,7 @@ func create_tilemap(size: Vector2i, inputs: int, outputs: int):
 	
 
 func _on_save_scene(scene: PackedScene) -> void:
-	print(input_bin_array())
+	print(output_bin_array())
 
 func input_bin_array() -> Array[String]:
 	var inputs = tilemap.inputs
@@ -99,8 +99,18 @@ func input_bin_array() -> Array[String]:
 	return table
 	
 func output_bin_array() -> Array[String]:
+	var inputs = tilemap.inputs
 	var outputs = tilemap.outputs
 	var table: Array[String]
+	var input_array = input_bin_array()
+	for i in pow(2,inputs.size()):
+		table.append("")
+	for y in input_array.size():
+		var row = input_array[y].split("")
+		for x in row.size():
+			inputs[x].spinning = row[x] == "1"
+		if (outputs[0].spinning): table[y] += str(1)
+		else: table[y] += str(0)
 	return table
 
 func _on_button_pressed() -> void:
