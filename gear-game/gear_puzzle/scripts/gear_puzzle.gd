@@ -105,13 +105,13 @@ func output_bin_array() -> Array[String]:
 	var input_array = input_bin_array()
 	for i in outputs:
 		table.append("")
-	for i in outputs.size():
-		for y in input_array.size():
-			var row = input_array[y].split("")
-			for x in row.size():
-				inputs[x].spinning = row[x] == "1"
-			await get_tree().create_timer(0.1).timeout
-			if (outputs[i].spinning): table[i] += "1"
+	for y in input_array.size():
+		var row = input_array[y].split("")
+		for x in row.size():
+			inputs[x].spinning = row[x] == "1"
+		await get_tree().create_timer(get_process_delta_time()).timeout
+		for i in outputs.size():
+			if (outputs[i].powered): table[i] += "1"
 			else: table[i] += "0"
 	return table
 
