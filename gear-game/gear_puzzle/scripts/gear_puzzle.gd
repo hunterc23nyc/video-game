@@ -6,7 +6,7 @@ var drag_start = 0 # 0 = null, 1 = place, 2 = select, 3 = deselect
 var item_slot: InvSlot
 
 
-signal save_scene(scene: PackedScene)
+signal save_scene(bin_array: Array[String])
 
 func _ready() -> void:
 	pass
@@ -84,8 +84,8 @@ func create_tilemap(size: Vector2i, inputs: int, outputs: int):
 	pos = Vector2(-bounds.x/2,-bounds.y/2)
 	
 
-func _on_save_scene(scene: PackedScene) -> void:
-	print(output_bin_array())
+func _on_submit(bin_array: Array[String]) -> void:
+	pass
 
 func input_bin_array() -> Array[String]:
 	var inputs = tilemap.inputs
@@ -103,17 +103,19 @@ func output_bin_array() -> Array[String]:
 	var outputs = tilemap.outputs
 	var table: Array[String]
 	var input_array = input_bin_array()
-	for i in pow(2,inputs.size()):
+	for i in outputs:
 		table.append("")
-	for y in input_array.size():
-		var row = input_array[y].split("")
-		for x in row.size():
-			inputs[x].spinning = row[x] == "1"
-		if (outputs[0].spinning): table[y] += "1"
-		else: table[y] += "0"
+	for i in outputs.size():
+		for y in input_array.size():
+			var row = input_array[y].split("")
+			for x in row.size():
+				inputs[x].spinning = row[x] == "1"
+			await get_tree().create_timer(0.1).timeout
+			if (outputs[i].spinning): table[i] += "1"
+			else: table[i] += "0"
 	return table
 
 func _on_button_pressed() -> void:
-	var packed = PackedScene.new()
-	packed.pack(self)
-	save_scene.emit(packed)
+	var bin_array = await output_bin_array()
+	print(bin_array)
+	save_scene.emit(bin_array)
