@@ -1,7 +1,6 @@
 extends Gear
 
-@onready var input = $Input
-@onready var output = $OutputRect
+@onready var output = $Output
 
 func refresh():
 	if !spinning:

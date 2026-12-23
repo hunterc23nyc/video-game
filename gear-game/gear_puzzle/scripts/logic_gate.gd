@@ -38,10 +38,8 @@ func return_connected_gears(checked_gears: Array[Gear]) -> Array[Gear]:
 func nand(x: bool, y: bool, z: bool) -> bool: 
 	return !(x && y && z)
 
-func nor(x: bool, y: bool, z: bool) -> bool:
-	return !(x || y || z)
-	
 func power():
+	if (!connected()): return
 	var gears: Array[Gear] = [self]
 	for other_gear in get_overlapping_areas():
 		if (other_gear is Gear && gears.find(other_gear) == -1): 
@@ -51,3 +49,9 @@ func power():
 					gears.append(other_other_gear)
 	for gear in gears:
 		gear.spinning = true
+
+func connected() -> bool:
+	return !(
+		input1.get_overlapping_areas().size() == 0 || 
+		input2.get_overlapping_areas().size() == 0 || 
+		input3.get_overlapping_areas().size() == 0)

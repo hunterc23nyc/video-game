@@ -26,7 +26,7 @@ func _process(delta: float) -> void:
 		else:
 			get_tree().call_group("slots", "enable_selection")
 			open_puzzle = gear_puzzle.instantiate()
-			open_puzzle.create_tilemap(Vector2i(11,8),3,1)
+			open_puzzle.create_tilemap(Vector2i(11,8),9,2)
 			open_puzzle.global_position = player.position + open_puzzle.pos
 			puzzles.add_child(open_puzzle)
 			is_puzzle_open = true

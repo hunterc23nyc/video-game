@@ -5,6 +5,9 @@ extends Puzzle
 var drag_start = 0 # 0 = null, 1 = place, 2 = select, 3 = deselect
 var item_slot: InvSlot
 
+
+signal save_scene(bin_array: Array[String])
+
 func _ready() -> void:
 	pass
 
@@ -79,3 +82,40 @@ func create_tilemap(size: Vector2i, inputs: int, outputs: int):
 	tilemap.create(size,inputs,outputs)
 	bounds = size*64
 	pos = Vector2(-bounds.x/2,-bounds.y/2)
+	
+
+func _on_submit(bin_array: Array[String]) -> void:
+	pass
+
+func input_bin_array() -> Array[String]:
+	var inputs = tilemap.inputs
+	var table: Array[String]
+	for i in pow(2,inputs.size()):
+		table.append("")
+	for y in inputs.size():
+		var denominator = pow(2,inputs.size()-y-1)
+		for x in table.size():
+			table[x] += str((ceili((x+1)/denominator) + 1) % 2)
+	return table
+	
+func output_bin_array() -> Array[String]:
+	var inputs = tilemap.inputs
+	var outputs = tilemap.outputs
+	var table: Array[String]
+	var input_array = input_bin_array()
+	for i in outputs:
+		table.append("")
+	for y in input_array.size():
+		var row = input_array[y].split("")
+		for x in row.size():
+			inputs[x].spinning = row[x] == "1"
+		await get_tree().create_timer(get_process_delta_time()).timeout
+		for i in outputs.size():
+			if (outputs[i].powered): table[i] += "1"
+			else: table[i] += "0"
+	return table
+
+func _on_button_pressed() -> void:
+	var bin_array = await output_bin_array()
+	print(bin_array)
+	save_scene.emit(bin_array)
