@@ -27,7 +27,7 @@ metadata/_custom_type_script = "uid://bq3fvvplvrxen"
 [sub_resource type="Resource" id="Resource_cwv8g"]
 script = ExtResource("2_ptr4k")
 item = ExtResource("3_65xq6")
-amount = 26
+amount = 28
 metadata/_custom_type_script = "uid://bq3fvvplvrxen"
 
 [sub_resource type="Resource" id="Resource_x0djo"]
@@ -66,7 +66,7 @@ metadata/_custom_type_script = "uid://bq3fvvplvrxen"
 [sub_resource type="Resource" id="Resource_pu72b"]
 script = ExtResource("2_ptr4k")
 item = ExtResource("3_fi1x0")
-amount = 26
+amount = 42
 metadata/_custom_type_script = "uid://bq3fvvplvrxen"
 
 [sub_resource type="Resource" id="Resource_ctrve"]

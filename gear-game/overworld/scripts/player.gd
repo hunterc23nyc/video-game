@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var inv: Inv
-const SPEED = 300.0
+const SPEED = 8000.0
 var can_move = true
 
 
